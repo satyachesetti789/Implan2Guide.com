@@ -1,0 +1,35 @@
+# A Node web service, not a GitHub Pages/static deployment. These resources are billed by Render.
+services:
+  - name: implant2guide
+    type: web
+    runtime: node
+    region: singapore
+    plan: 1c-2g
+    # For staged cutovers, uncomment and set this to the branch with the replacement files:
+    # branch: implant2guide-update
+    buildCommand: npm ci --include=dev && npm run build
+    preDeployCommand: npx --no-install drizzle-kit migrate
+    startCommand: npm run start -- --hostname 0.0.0.0
+    healthCheckPath: /api/health
+    autoDeploy: false
+    disk:
+      name: private-case-files
+      mountPath: /opt/render/project/src/storage
+      sizeGB: 10
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: implant2guide-postgres
+          property: connectionString
+      - key: CASE_FILES_DIR
+        value: /opt/render/project/src/storage/vault
+      - key: STUDIO_LAB_EMAIL
+        sync: false
+      - key: STUDIO_LAB_PASSWORD
+        sync: false
+
+databases:
+  - name: implant2guide-postgres
+    region: singapore
+    plan: basic-256mb
+    ipAllowList: []

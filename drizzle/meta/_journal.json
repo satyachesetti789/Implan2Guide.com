@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796826566575,
+      "tag": "0000_implant2guide_baseline",
+      "breakpoints": true
+    }
+  ]
+}
