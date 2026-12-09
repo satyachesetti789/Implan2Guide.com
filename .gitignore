@@ -1,0 +1,28 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment files — never commit secrets. Keep the documented template.
+.env
+.env.*
+!.env.example
+
+# Runtime case-file vault and branding fallbacks (private patient data)
+/storage/vault/*
+!/storage/vault/.gitkeep
+/storage/branding/
+
+# Generated handoff artifacts
+/public/downloads/
+
+# Local tooling, logs and OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vercel
